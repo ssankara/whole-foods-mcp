@@ -4,6 +4,17 @@ async ({asin, quantity}) => {
         credentials: 'include', headers: { 'Accept': 'text/html' }
     });
     const html = await resp.text();
+    if (
+        (resp.url && (resp.url.includes('/ap/signin') || resp.url.includes('validateCaptcha'))) ||
+        html.includes('validateCaptcha') ||
+        html.includes('id="captchacharacters"')
+    ) {
+        return {
+            success: false,
+            auth_or_captcha: true,
+            reason: 'Amazon requested sign-in or CAPTCHA verification. Call login() to resolve in Chrome, then save_session().'
+        };
+    }
     const doc = new DOMParser().parseFromString(html, 'text/html');
 
     // Extract product info
