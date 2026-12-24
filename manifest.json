@@ -1,8 +1,8 @@
 {
   "manifest_version": "0.2",
   "name": "whole-foods-mcp",
-  "version": "0.1.0",
-  "description": "Shop Whole Foods with Claude. Search products, add to cart, and manage grocery orders.",
+  "version": "0.2.0",
+  "description": "Shop Whole Foods with AI agents (cart-only). Search products, reorder saved usuals by ASIN, and manage your cart.",
   "author": {
     "name": "Ben Biggs"
   },

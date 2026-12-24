@@ -60,10 +60,10 @@ class TestRemoveFromCart:
 
 class TestClearCart:
     async def test_clear_empty_cart(self, clean_cart):
-        result = parse(await server.clear_cart())
+        result = parse(await server.clear_cart(confirm=True))
         assert result.get("cleared") is True
 
-    async def test_clear_cart_with_items(self):
+    async def test_clear_cart_with_items(self, init_browser):
         asin1 = await first_asin("cheerios")
         asin2 = await first_asin("oat milk")
         await server.add_to_cart(asin1)
@@ -72,7 +72,7 @@ class TestClearCart:
         cart = parse(await server.view_cart())
         assert len(cart["items"]) >= 2
 
-        result = parse(await server.clear_cart())
+        result = parse(await server.clear_cart(confirm=True))
         assert result.get("cleared") is True
 
         cart = parse(await server.view_cart())
